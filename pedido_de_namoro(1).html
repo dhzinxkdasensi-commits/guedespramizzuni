@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>De Guedes pra Mizzuni 💖</title>
+  <style>
+    :root{--accent:#ff4db8}
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:#000; color:#fff; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    }
+
+    /* Background image: troque 'background.jpg' pelo caminho da sua imagem */
+    .bg{
+      position:fixed; inset:0; background-image: url('background.jpg'); background-size:cover; background-position:center; filter:brightness(0.45) saturate(1.05);
+      z-index:0;
+    }
+
+    /* soft pink sparkles */
+    .sparkles{position:fixed; inset:0; pointer-events:none; z-index:1}
+    .sparkle{position:absolute; width:6px; height:6px; border-radius:50%; transform:translate(-50%,-50%); opacity:0.9; filter:blur(0.3px); animation:twinkle 3s infinite;}
+    @keyframes twinkle{0%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}100%{opacity:.2;transform:scale(.8)}}
+
+    /* central card */
+    .card{position:relative; z-index:3; text-align:center; padding:40px; border-radius:18px; width:min(860px,94%);}
+
+    h1{font-size:34px; margin:6px 0 4px; color:var(--accent); text-shadow:0 6px 28px rgba(255,77,184,0.12)}
+    p.lead{opacity:.95; margin-bottom:20px}
+
+    /* heart */
+    .heart{width:260px; height:260px; margin:0 auto 18px; animation:pulse 1.05s infinite ease-in-out; cursor:pointer;}
+    .heart svg{width:100%; height:100%;}
+    @keyframes pulse{0%{transform:scale(.96)}50%{transform:scale(1)}100%{transform:scale(.96)}}
+
+    .overlay-text{font-size:18px; opacity:0.95}
+
+    /* small footer */
+    .footer{position:fixed; left:12px; bottom:10px; font-size:12px; opacity:0.7; z-index:4}
+
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <div class="card" role="main" aria-label="Mensagem de Guedes pra Mizzuni">
+    <h1>De Guedes pra Mizzuni</h1>
+    <div class="heart" id="heart" title="Clique no coração">
+      <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ff7acb"/>
+            <stop offset="1" stop-color="#ff4db8"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#g2)" d="M23.6 0c-2.6 0-4.9 1.2-6.6 3-1.7-1.8-4-3-6.6-3C4.4 0 0 4.2 0 9.3c0 7.3 9.9 12.9 16 19.7 6.1-6.8 16-12.4 16-19.7C32 4.2 27.6 0 23.6 0z"/>
+      </svg>
+    </div>
+
+    <p class="lead overlay-text">Uma mensagem simples e direta — você é lindaaaaaa. ❤️</p>
+    <p class="overlay-text">Toque no coração para um efeito extra.</p>
+  </div>
+
+  <div class="footer">Feito por Guedes — Personalize a imagem substituindo <code>background.jpg</code></div>
+
+  <script>
+    // sparkles
+    (function(){
+      const cont = document.querySelector('.sparkles');
+      for(let i=0;i<40;i++){
+        const s = document.createElement('div'); s.className='sparkle';
+        s.style.left = Math.random()*100 + '%'; s.style.top = Math.random()*100 + '%';
+        const size = 2 + Math.random()*8; s.style.width = size+'px'; s.style.height = size+'px';
+        s.style.background = 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,77,184,0.8))';
+        s.style.animationDelay = (Math.random()*3)+'s'; s.style.opacity = (0.12 + Math.random()*0.9).toString();
+        cont.appendChild(s);
+      }
+    })();
+
+    // click heart for a pulse + confetti-like petals
+    const heart = document.getElementById('heart');
+    function burst(){
+      for(let i=0;i<12;i++){
+        const el = document.createElement('div'); el.style.position='fixed';
+        el.style.width='12px'; el.style.height='12px'; el.style.borderRadius='50%';
+        el.style.background='radial-gradient(circle at 30% 30%, #fff, #ff4db8)';
+        el.style.left = (window.innerWidth/2 + (Math.random()*260-130)) + 'px';
+        el.style.top = (window.innerHeight/2 + (Math.random()*220-110)) + 'px';
+        el.style.zIndex = 5; el.style.opacity = 1; document.body.appendChild(el);
+        const dx = (Math.random()*400-200); const dy = (Math.random()*-300-60);
+        el.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(.4)`}],{duration:900+Math.random()*600,easing:'cubic-bezier(.2,.9,.2,1)'});
+        setTimeout(()=> el.remove(),1400);
+      }
+    }
+
+    heart.addEventListener('click', ()=>{
+      // make a quick stronger pulse
+      heart.style.transition='transform .12s'; heart.style.transform='scale(1.08)';
+      setTimeout(()=> heart.style.transform='',120);
+      burst();
+    });
+
+    // accessibility: allow space/enter to trigger when focused
+    heart.setAttribute('tabindex','0');
+    heart.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); heart.click(); } });
+  </script>
+  <!-- Petalas caindo -->
+  <div class="petals"></div>
+
+  <style>
+    /* Pétalas caindo */
+    .petals {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .petals span {
+      position: absolute;
+      top: -10vh;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 0, 128, 0.7);
+      border-radius: 50%;
+      filter: blur(1px);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Brilhos rosas */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 80, 180, 0.9);
+      border-radius: 50%;
+      top: 0;
+      left: 0;
+      animation: sparkleMove 6s linear infinite;
+      filter: blur(1px);
+      z-index: 40;
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(120vh) translateX(40px); opacity: 0; }
+    }
+  </style>
+
+  <script>
+    // Criar pétalas
+    const petalsContainer = document.querySelector('.petals');
+    for (let i = 0; i < 30; i++) {
+      let petal = document.createElement('span');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = 4 + Math.random() * 6 + 's';
+      petal.style.opacity = 0.7;
+      petalsContainer.appendChild(petal);
+    }
+
+    // Criar brilhos
+    for (let i = 0; i < 40; i++) {
+      let sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDuration = 3 + Math.random() * 5 + 's';
+      sparkle.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(sparkle);
+    }
+  </script>
+</body>
+</html>
